@@ -38,6 +38,10 @@ import com.google.firebase.vertexai.type.ToolConfig
 import kotlin.coroutines.CoroutineContext
 
 /** Entry point for all _Vertex AI in Firebase_ functionality. */
+@Deprecated(
+  "The Vertex AI in Firebase SDK (firebase-vertexai) has been replaced with the FirebaseAI SDK (firebase-ai) to accommodate the evolving set of supported features and services. For migration details, see the migration guide: https://firebase.google.com/docs/vertex-ai/migrate-to-latest-sdk",
+  level = DeprecationLevel.ERROR,
+)
 public class FirebaseVertexAI
 internal constructor(
   private val firebaseApp: FirebaseApp,
@@ -188,10 +192,19 @@ internal constructor(
   public companion object {
     /** The [FirebaseVertexAI] instance for the default [FirebaseApp] */
     @JvmStatic
+    @Deprecated(
+      "The Vertex AI in Firebase SDK (firebase-vertexai) has been replaced with the FirebaseAI SDK (firebase-ai) to accommodate the evolving set of supported features and services. For migration details, see the migration guide: https://firebase.google.com/docs/vertex-ai/migrate-to-latest-sdk",
+      level = DeprecationLevel.ERROR,
+    )
     public val instance: FirebaseVertexAI
       get() = getInstance(location = "us-central1")
 
-    @JvmStatic public fun getInstance(app: FirebaseApp): FirebaseVertexAI = getInstance(app)
+    @JvmStatic
+    @Deprecated(
+      "The Vertex AI in Firebase SDK (firebase-vertexai) has been replaced with the FirebaseAI SDK (firebase-ai) to accommodate the evolving set of supported features and services. For migration details, see the migration guide: https://firebase.google.com/docs/vertex-ai/migrate-to-latest-sdk",
+      level = DeprecationLevel.ERROR,
+    )
+    public fun getInstance(app: FirebaseApp): FirebaseVertexAI = getInstance(app)
 
     /**
      * Returns the [FirebaseVertexAI] instance for the provided [FirebaseApp] and [location].
@@ -202,6 +215,10 @@ internal constructor(
      */
     @JvmStatic
     @JvmOverloads
+    @Deprecated(
+      "The Vertex AI in Firebase SDK (firebase-vertexai) has been replaced with the FirebaseAI SDK (firebase-ai) to accommodate the evolving set of supported features and services. For migration details, see the migration guide: https://firebase.google.com/docs/vertex-ai/migrate-to-latest-sdk",
+      level = DeprecationLevel.ERROR,
+    )
     public fun getInstance(app: FirebaseApp = Firebase.app, location: String): FirebaseVertexAI {
       val multiResourceComponent = app[FirebaseVertexAIMultiResourceComponent::class.java]
       return multiResourceComponent.get(location)
@@ -216,10 +233,18 @@ internal constructor(
 }
 
 /** Returns the [FirebaseVertexAI] instance of the default [FirebaseApp]. */
+@Deprecated(
+  "The Vertex AI in Firebase SDK (firebase-vertexai) has been replaced with the FirebaseAI SDK (firebase-ai) to accommodate the evolving set of supported features and services. For migration details, see the migration guide: https://firebase.google.com/docs/vertex-ai/migrate-to-latest-sdk",
+  level = DeprecationLevel.ERROR,
+)
 public val Firebase.vertexAI: FirebaseVertexAI
   get() = FirebaseVertexAI.instance
 
 /** Returns the [FirebaseVertexAI] instance of a given [FirebaseApp]. */
+@Deprecated(
+  "The Vertex AI in Firebase SDK (firebase-vertexai) has been replaced with the FirebaseAI SDK (firebase-ai) to accommodate the evolving set of supported features and services. For migration details, see the migration guide: https://firebase.google.com/docs/vertex-ai/migrate-to-latest-sdk",
+  level = DeprecationLevel.ERROR,
+)
 public fun Firebase.vertexAI(
   app: FirebaseApp = Firebase.app,
   location: String = "us-central1"

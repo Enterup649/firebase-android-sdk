@@ -22,8 +22,8 @@ import kotlinx.coroutines.TimeoutCancellationException
 
 /** Parent class for any errors that occur from the [FirebaseVertexAI] SDK. */
 @Deprecated(
-  """The Vertex AI in Firebase SDK (firebase-vertexai) has been replaced with the FirebaseAI SDK (firebase-ai) to accommodate the evolving set of supported features and services.
-For migration details, see the migration guide: https://firebase.google.com/docs/vertex-ai/migrate-to-latest-sdk"""
+  "The Vertex AI in Firebase SDK (firebase-vertexai) has been replaced with the FirebaseAI SDK (firebase-ai) to accommodate the evolving set of supported features and services. For migration details, see the migration guide: https://firebase.google.com/docs/vertex-ai/migrate-to-latest-sdk",
+  level = DeprecationLevel.ERROR,
 )
 public abstract class FirebaseVertexAIException
 internal constructor(message: String, cause: Throwable? = null) : RuntimeException(message, cause) {
@@ -108,8 +108,8 @@ internal constructor(message: String, cause: Throwable? = null) : RuntimeExcepti
 
 /** Something went wrong while trying to deserialize a response from the server. */
 @Deprecated(
-  """The Vertex AI in Firebase SDK (firebase-vertexai) has been replaced with the FirebaseAI SDK (firebase-ai) to accommodate the evolving set of supported features and services.
-For migration details, see the migration guide: https://firebase.google.com/docs/vertex-ai/migrate-to-latest-sdk"""
+  "The Vertex AI in Firebase SDK (firebase-vertexai) has been replaced with the FirebaseAI SDK (firebase-ai) to accommodate the evolving set of supported features and services. For migration details, see the migration guide: https://firebase.google.com/docs/vertex-ai/migrate-to-latest-sdk",
+  level = DeprecationLevel.ERROR,
 )
 public class SerializationException
 internal constructor(message: String, cause: Throwable? = null) :
@@ -117,16 +117,16 @@ internal constructor(message: String, cause: Throwable? = null) :
 
 /** The server responded with a non 200 response code. */
 @Deprecated(
-  """The Vertex AI in Firebase SDK (firebase-vertexai) has been replaced with the FirebaseAI SDK (firebase-ai) to accommodate the evolving set of supported features and services.
-For migration details, see the migration guide: https://firebase.google.com/docs/vertex-ai/migrate-to-latest-sdk"""
+  "The Vertex AI in Firebase SDK (firebase-vertexai) has been replaced with the FirebaseAI SDK (firebase-ai) to accommodate the evolving set of supported features and services. For migration details, see the migration guide: https://firebase.google.com/docs/vertex-ai/migrate-to-latest-sdk",
+  level = DeprecationLevel.ERROR,
 )
 public class ServerException internal constructor(message: String, cause: Throwable? = null) :
   FirebaseVertexAIException(message, cause)
 
 /** The provided API Key is not valid. */
 @Deprecated(
-  """The Vertex AI in Firebase SDK (firebase-vertexai) has been replaced with the FirebaseAI SDK (firebase-ai) to accommodate the evolving set of supported features and services.
-For migration details, see the migration guide: https://firebase.google.com/docs/vertex-ai/migrate-to-latest-sdk"""
+  "The Vertex AI in Firebase SDK (firebase-vertexai) has been replaced with the FirebaseAI SDK (firebase-ai) to accommodate the evolving set of supported features and services. For migration details, see the migration guide: https://firebase.google.com/docs/vertex-ai/migrate-to-latest-sdk",
+  level = DeprecationLevel.ERROR,
 )
 public class InvalidAPIKeyException
 internal constructor(message: String, cause: Throwable? = null) :
@@ -140,8 +140,8 @@ internal constructor(message: String, cause: Throwable? = null) :
  * @property response The full server response.
  */
 @Deprecated(
-  """The Vertex AI in Firebase SDK (firebase-vertexai) has been replaced with the FirebaseAI SDK (firebase-ai) to accommodate the evolving set of supported features and services.
-For migration details, see the migration guide: https://firebase.google.com/docs/vertex-ai/migrate-to-latest-sdk"""
+  "The Vertex AI in Firebase SDK (firebase-vertexai) has been replaced with the FirebaseAI SDK (firebase-ai) to accommodate the evolving set of supported features and services. For migration details, see the migration guide: https://firebase.google.com/docs/vertex-ai/migrate-to-latest-sdk",
+  level = DeprecationLevel.ERROR,
 )
 public class PromptBlockedException
 internal constructor(
@@ -157,8 +157,8 @@ internal constructor(
 }
 
 @Deprecated(
-  """The Vertex AI in Firebase SDK (firebase-vertexai) has been replaced with the FirebaseAI SDK (firebase-ai) to accommodate the evolving set of supported features and services.
-For migration details, see the migration guide: https://firebase.google.com/docs/vertex-ai/migrate-to-latest-sdk"""
+  "The Vertex AI in Firebase SDK (firebase-vertexai) has been replaced with the FirebaseAI SDK (firebase-ai) to accommodate the evolving set of supported features and services. For migration details, see the migration guide: https://firebase.google.com/docs/vertex-ai/migrate-to-latest-sdk",
+  level = DeprecationLevel.ERROR,
 )
 public class ContentBlockedException
 internal constructor(message: String, cause: Throwable? = null) :
@@ -173,8 +173,8 @@ internal constructor(message: String, cause: Throwable? = null) :
  */
 // TODO(rlazo): Add secondary constructor to pass through the message?
 @Deprecated(
-  """The Vertex AI in Firebase SDK (firebase-vertexai) has been replaced with the FirebaseAI SDK (firebase-ai) to accommodate the evolving set of supported features and services.
-For migration details, see the migration guide: https://firebase.google.com/docs/vertex-ai/migrate-to-latest-sdk"""
+  "The Vertex AI in Firebase SDK (firebase-vertexai) has been replaced with the FirebaseAI SDK (firebase-ai) to accommodate the evolving set of supported features and services. For migration details, see the migration guide: https://firebase.google.com/docs/vertex-ai/migrate-to-latest-sdk",
+  level = DeprecationLevel.ERROR,
 )
 public class UnsupportedUserLocationException internal constructor(cause: Throwable? = null) :
   FirebaseVertexAIException("User location is not supported for the API use.", cause)
@@ -185,8 +185,8 @@ public class UnsupportedUserLocationException internal constructor(cause: Throwa
  * Usually indicative of consumer error.
  */
 @Deprecated(
-  """The Vertex AI in Firebase SDK (firebase-vertexai) has been replaced with the FirebaseAI SDK (firebase-ai) to accommodate the evolving set of supported features and services.
-For migration details, see the migration guide: https://firebase.google.com/docs/vertex-ai/migrate-to-latest-sdk"""
+  "The Vertex AI in Firebase SDK (firebase-vertexai) has been replaced with the FirebaseAI SDK (firebase-ai) to accommodate the evolving set of supported features and services. For migration details, see the migration guide: https://firebase.google.com/docs/vertex-ai/migrate-to-latest-sdk",
+  level = DeprecationLevel.ERROR,
 )
 public class InvalidStateException internal constructor(message: String, cause: Throwable? = null) :
   FirebaseVertexAIException(message, cause)
@@ -197,8 +197,8 @@ public class InvalidStateException internal constructor(message: String, cause: 
  * @property response The full server response.
  */
 @Deprecated(
-  """The Vertex AI in Firebase SDK (firebase-vertexai) has been replaced with the FirebaseAI SDK (firebase-ai) to accommodate the evolving set of supported features and services.
-For migration details, see the migration guide: https://firebase.google.com/docs/vertex-ai/migrate-to-latest-sdk"""
+  "The Vertex AI in Firebase SDK (firebase-vertexai) has been replaced with the FirebaseAI SDK (firebase-ai) to accommodate the evolving set of supported features and services. For migration details, see the migration guide: https://firebase.google.com/docs/vertex-ai/migrate-to-latest-sdk",
+  level = DeprecationLevel.ERROR,
 )
 public class ResponseStoppedException
 internal constructor(public val response: GenerateContentResponse, cause: Throwable? = null) :
@@ -213,8 +213,8 @@ internal constructor(public val response: GenerateContentResponse, cause: Throwa
  * Usually occurs due to a user specified [timeout][RequestOptions.timeout].
  */
 @Deprecated(
-  """The Vertex AI in Firebase SDK (firebase-vertexai) has been replaced with the FirebaseAI SDK (firebase-ai) to accommodate the evolving set of supported features and services.
-For migration details, see the migration guide: https://firebase.google.com/docs/vertex-ai/migrate-to-latest-sdk"""
+  "The Vertex AI in Firebase SDK (firebase-vertexai) has been replaced with the FirebaseAI SDK (firebase-ai) to accommodate the evolving set of supported features and services. For migration details, see the migration guide: https://firebase.google.com/docs/vertex-ai/migrate-to-latest-sdk",
+  level = DeprecationLevel.ERROR,
 )
 public class RequestTimeoutException
 internal constructor(message: String, cause: Throwable? = null) :
@@ -227,8 +227,8 @@ internal constructor(message: String, cause: Throwable? = null) :
  * [Vertex AI locations.](https://cloud.google.com/vertex-ai/generative-ai/docs/learn/locations#available-regions)
  */
 @Deprecated(
-  """The Vertex AI in Firebase SDK (firebase-vertexai) has been replaced with the FirebaseAI SDK (firebase-ai) to accommodate the evolving set of supported features and services.
-For migration details, see the migration guide: https://firebase.google.com/docs/vertex-ai/migrate-to-latest-sdk"""
+  "The Vertex AI in Firebase SDK (firebase-vertexai) has been replaced with the FirebaseAI SDK (firebase-ai) to accommodate the evolving set of supported features and services. For migration details, see the migration guide: https://firebase.google.com/docs/vertex-ai/migrate-to-latest-sdk",
+  level = DeprecationLevel.ERROR,
 )
 public class InvalidLocationException
 internal constructor(location: String, cause: Throwable? = null) :
@@ -240,8 +240,8 @@ internal constructor(location: String, cause: Throwable? = null) :
  * [Firebase documentation.](https://firebase.google.com/docs/vertex-ai/faq-and-troubleshooting#required-apis)
  */
 @Deprecated(
-  """The Vertex AI in Firebase SDK (firebase-vertexai) has been replaced with the FirebaseAI SDK (firebase-ai) to accommodate the evolving set of supported features and services.
-For migration details, see the migration guide: https://firebase.google.com/docs/vertex-ai/migrate-to-latest-sdk"""
+  "The Vertex AI in Firebase SDK (firebase-vertexai) has been replaced with the FirebaseAI SDK (firebase-ai) to accommodate the evolving set of supported features and services. For migration details, see the migration guide: https://firebase.google.com/docs/vertex-ai/migrate-to-latest-sdk",
+  level = DeprecationLevel.ERROR,
 )
 public class ServiceDisabledException
 internal constructor(message: String, cause: Throwable? = null) :
@@ -252,8 +252,8 @@ internal constructor(message: String, cause: Throwable? = null) :
  * [Firebase documentation.](https://firebase.google.com/docs/vertex-ai/quotas)
  */
 @Deprecated(
-  """The Vertex AI in Firebase SDK (firebase-vertexai) has been replaced with the FirebaseAI SDK (firebase-ai) to accommodate the evolving set of supported features and services.
-For migration details, see the migration guide: https://firebase.google.com/docs/vertex-ai/migrate-to-latest-sdk"""
+  "The Vertex AI in Firebase SDK (firebase-vertexai) has been replaced with the FirebaseAI SDK (firebase-ai) to accommodate the evolving set of supported features and services. For migration details, see the migration guide: https://firebase.google.com/docs/vertex-ai/migrate-to-latest-sdk",
+  level = DeprecationLevel.ERROR,
 )
 public class QuotaExceededException
 internal constructor(message: String, cause: Throwable? = null) :
@@ -261,8 +261,8 @@ internal constructor(message: String, cause: Throwable? = null) :
 
 /** Streaming session already receiving. */
 @Deprecated(
-  """The Vertex AI in Firebase SDK (firebase-vertexai) has been replaced with the FirebaseAI SDK (firebase-ai) to accommodate the evolving set of supported features and services.
-For migration details, see the migration guide: https://firebase.google.com/docs/vertex-ai/migrate-to-latest-sdk"""
+  "The Vertex AI in Firebase SDK (firebase-vertexai) has been replaced with the FirebaseAI SDK (firebase-ai) to accommodate the evolving set of supported features and services. For migration details, see the migration guide: https://firebase.google.com/docs/vertex-ai/migrate-to-latest-sdk",
+  level = DeprecationLevel.ERROR,
 )
 public class SessionAlreadyReceivingException :
   FirebaseVertexAIException(
@@ -271,24 +271,24 @@ public class SessionAlreadyReceivingException :
 
 /** Audio record initialization failures for audio streaming */
 @Deprecated(
-  """The Vertex AI in Firebase SDK (firebase-vertexai) has been replaced with the FirebaseAI SDK (firebase-ai) to accommodate the evolving set of supported features and services.
-For migration details, see the migration guide: https://firebase.google.com/docs/vertex-ai/migrate-to-latest-sdk"""
+  "The Vertex AI in Firebase SDK (firebase-vertexai) has been replaced with the FirebaseAI SDK (firebase-ai) to accommodate the evolving set of supported features and services. For migration details, see the migration guide: https://firebase.google.com/docs/vertex-ai/migrate-to-latest-sdk",
+  level = DeprecationLevel.ERROR,
 )
 public class AudioRecordInitializationFailedException(message: String) :
   FirebaseVertexAIException(message)
 
 /** Handshake failed with the server */
 @Deprecated(
-  """The Vertex AI in Firebase SDK (firebase-vertexai) has been replaced with the FirebaseAI SDK (firebase-ai) to accommodate the evolving set of supported features and services.
-For migration details, see the migration guide: https://firebase.google.com/docs/vertex-ai/migrate-to-latest-sdk"""
+  "The Vertex AI in Firebase SDK (firebase-vertexai) has been replaced with the FirebaseAI SDK (firebase-ai) to accommodate the evolving set of supported features and services. For migration details, see the migration guide: https://firebase.google.com/docs/vertex-ai/migrate-to-latest-sdk",
+  level = DeprecationLevel.ERROR,
 )
 public class ServiceConnectionHandshakeFailedException(message: String, cause: Throwable? = null) :
   FirebaseVertexAIException(message, cause)
 
 /** Catch all case for exceptions not explicitly expected. */
 @Deprecated(
-  """The Vertex AI in Firebase SDK (firebase-vertexai) has been replaced with the FirebaseAI SDK (firebase-ai) to accommodate the evolving set of supported features and services.
-For migration details, see the migration guide: https://firebase.google.com/docs/vertex-ai/migrate-to-latest-sdk"""
+  "The Vertex AI in Firebase SDK (firebase-vertexai) has been replaced with the FirebaseAI SDK (firebase-ai) to accommodate the evolving set of supported features and services. For migration details, see the migration guide: https://firebase.google.com/docs/vertex-ai/migrate-to-latest-sdk",
+  level = DeprecationLevel.ERROR,
 )
 public class UnknownException internal constructor(message: String, cause: Throwable? = null) :
   FirebaseVertexAIException(message, cause)

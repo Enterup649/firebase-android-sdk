@@ -47,8 +47,8 @@ import kotlinx.serialization.json.JsonObject
  */
 @PublicPreviewAPI
 @Deprecated(
-  """The Vertex AI in Firebase SDK (firebase-vertexai) has been replaced with the FirebaseAI SDK (firebase-ai) to accommodate the evolving set of supported features and services.
-For migration details, see the migration guide: https://firebase.google.com/docs/vertex-ai/migrate-to-latest-sdk"""
+  "The Vertex AI in Firebase SDK (firebase-vertexai) has been replaced with the FirebaseAI SDK (firebase-ai) to accommodate the evolving set of supported features and services. For migration details, see the migration guide: https://firebase.google.com/docs/vertex-ai/migrate-to-latest-sdk",
+  level = DeprecationLevel.ERROR,
 )
 public class LiveGenerativeModel
 internal constructor(

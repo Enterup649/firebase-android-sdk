@@ -70,12 +70,6 @@ android {
   sourceSets { getByName("test").java.srcDirs("src/testUtil") }
 }
 
-// Enable Kotlin "Explicit API Mode". This causes the Kotlin compiler to fail if any
-// classes, methods, or properties have implicit `public` visibility. This check helps
-// avoid  accidentally leaking elements into the public API, requiring that any public
-// element be explicitly declared as `public`.
-// https://github.com/Kotlin/KEEP/blob/master/proposals/explicit-api-mode.md
-// https://chao2zhang.medium.com/explicit-api-mode-for-kotlin-on-android-b8264fdd76d1
 tasks.withType<KotlinCompile>().all {
   if (!name.contains("test", ignoreCase = true)) {
     if (!kotlinOptions.freeCompilerArgs.contains("-Xexplicit-api=strict")) {
@@ -85,45 +79,5 @@ tasks.withType<KotlinCompile>().all {
 }
 
 dependencies {
-  implementation(libs.ktor.client.okhttp)
-  implementation(libs.ktor.client.core)
-  implementation(libs.ktor.client.websockets)
-  implementation(libs.ktor.client.content.negotiation)
-  implementation(libs.ktor.serialization.kotlinx.json)
-  implementation(libs.ktor.client.logging)
-
-  api("com.google.firebase:firebase-common:21.0.0")
-  implementation("com.google.firebase:firebase-components:18.0.0")
-  implementation("com.google.firebase:firebase-annotations:16.2.0")
-  implementation("com.google.firebase:firebase-appcheck-interop:17.1.0")
-  implementation(libs.androidx.annotation)
-  implementation(libs.kotlinx.serialization.json)
-  implementation(libs.androidx.core.ktx)
-  implementation(libs.slf4j.nop)
-  implementation(libs.kotlinx.coroutines.android)
-  implementation(libs.kotlinx.coroutines.reactive)
-  implementation(libs.reactive.streams)
-  implementation("com.google.guava:listenablefuture:1.0")
-  implementation("androidx.concurrent:concurrent-futures:1.2.0")
-  implementation("androidx.concurrent:concurrent-futures-ktx:1.2.0")
-  implementation("com.google.firebase:firebase-auth-interop:18.0.0")
-
-  testImplementation(libs.kotest.assertions.core)
-  testImplementation(libs.kotest.assertions)
-  testImplementation(libs.kotest.assertions.json)
-  testImplementation(libs.ktor.client.okhttp)
-  testImplementation(libs.ktor.client.mock)
-  testImplementation(libs.org.json)
-  testImplementation(libs.androidx.test.junit)
-  testImplementation(libs.androidx.test.runner)
-  testImplementation(libs.junit)
-  testImplementation(libs.kotlin.coroutines.test)
-  testImplementation(libs.robolectric)
-  testImplementation(libs.truth)
-  testImplementation(libs.mockito.core)
-
-  androidTestImplementation(libs.androidx.espresso.core)
-  androidTestImplementation(libs.androidx.test.junit)
-  androidTestImplementation(libs.androidx.test.runner)
-  androidTestImplementation(libs.truth)
+  api(project(":firebase-ai"))
 }
