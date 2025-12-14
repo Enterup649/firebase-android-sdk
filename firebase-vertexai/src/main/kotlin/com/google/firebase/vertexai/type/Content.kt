@@ -32,8 +32,8 @@ import kotlinx.serialization.Serializable
  * @param parts An ordered list of [Part] that constitute this content.
  */
 @Deprecated(
-  """The Vertex AI in Firebase SDK (firebase-vertexai) has been replaced with the FirebaseAI SDK (firebase-ai) to accommodate the evolving set of supported features and services.
-For migration details, see the migration guide: https://firebase.google.com/docs/vertex-ai/migrate-to-latest-sdk"""
+  "The Vertex AI in Firebase SDK (firebase-vertexai) has been replaced with the FirebaseAI SDK (firebase-ai) to accommodate the evolving set of supported features and services. For migration details, see the migration guide: https://firebase.google.com/docs/vertex-ai/migrate-to-latest-sdk",
+  level = DeprecationLevel.ERROR,
 )
 public class Content
 @JvmOverloads
@@ -46,8 +46,8 @@ constructor(public val role: String? = "user", public val parts: List<Part>) {
 
   /** Builder class to facilitate constructing complex [Content] objects. */
   @Deprecated(
-    """The Vertex AI in Firebase SDK (firebase-vertexai) has been replaced with the FirebaseAI SDK (firebase-ai) to accommodate the evolving set of supported features and services.
-For migration details, see the migration guide: https://firebase.google.com/docs/vertex-ai/migrate-to-latest-sdk"""
+    "The Vertex AI in Firebase SDK (firebase-vertexai) has been replaced with the FirebaseAI SDK (firebase-ai) to accommodate the evolving set of supported features and services. For migration details, see the migration guide: https://firebase.google.com/docs/vertex-ai/migrate-to-latest-sdk",
+    level = DeprecationLevel.ERROR,
   )
   public class Builder {
 
@@ -120,6 +120,10 @@ For migration details, see the migration guide: https://firebase.google.com/docs
  * )
  * ```
  */
+@Deprecated(
+  "The Vertex AI in Firebase SDK (firebase-vertexai) has been replaced with the FirebaseAI SDK (firebase-ai) to accommodate the evolving set of supported features and services. For migration details, see the migration guide: https://firebase.google.com/docs/vertex-ai/migrate-to-latest-sdk",
+  level = DeprecationLevel.ERROR,
+)
 public fun content(role: String? = "user", init: Content.Builder.() -> Unit): Content {
   val builder = Content.Builder()
   builder.role = role
