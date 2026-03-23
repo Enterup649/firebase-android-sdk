@@ -16,6 +16,7 @@
 
 package com.google.firebase.ai.type
 
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonObject
 
@@ -26,13 +27,22 @@ import kotlinx.serialization.json.JsonObject
  * @param functionDeclarations The set of functions that this tool allows the model access to
  */
 public class Tool
-internal constructor(internal val functionDeclarations: List<FunctionDeclaration>?) {
-  internal fun toInternal() = Internal(functionDeclarations?.map { it.toInternal() } ?: emptyList())
+internal constructor(
+  internal val functionDeclarations: List<FunctionDeclaration>? = null,
+  internal val googleSearchRetrieval: Boolean = false
+) {
+  internal fun toInternal() =
+    Internal(
+      functionDeclarations = functionDeclarations?.map { it.toInternal() },
+      googleSearchRetrieval = if (googleSearchRetrieval) JsonObject(emptyMap()) else null
+    )
+
   @Serializable
   internal data class Internal(
-    val functionDeclarations: List<FunctionDeclaration.Internal>? = null,
+    @SerialName("function_declarations") val functionDeclarations: List<FunctionDeclaration.Internal>? = null,
     // This is a json object because it is not possible to make a data class with no parameters.
-    val codeExecution: JsonObject? = null,
+    @SerialName("code_execution") val codeExecution: JsonObject? = null,
+    @SerialName("google_search_retrieval") val googleSearchRetrieval: JsonObject? = null,
   )
   public companion object {
 
@@ -43,7 +53,13 @@ internal constructor(internal val functionDeclarations: List<FunctionDeclaration
      */
     @JvmStatic
     public fun functionDeclarations(functionDeclarations: List<FunctionDeclaration>): Tool {
-      return Tool(functionDeclarations)
+      return Tool(functionDeclarations = functionDeclarations)
+    }
+
+    /** Creates a [Tool] instance that provides the model with access to Google Search. */
+    @JvmStatic
+    public fun googleSearchRetrieval(): Tool {
+      return Tool(googleSearchRetrieval = true)
     }
   }
 }
